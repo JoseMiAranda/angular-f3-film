@@ -4,7 +4,7 @@ import { Catalog } from '../interfaces/catalog-model';
 @Injectable({
   providedIn: 'root',
 })
-export class CatalogApi {
+export class MoviesService {
   _catalogs = signal<Catalog[]>([
     {
       id: 1,
