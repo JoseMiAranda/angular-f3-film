@@ -6,6 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./home/pages/home-page/home-page'),
   },
   {
+    path: '/catalog',
+    loadComponent: () => import('./catalog/pages/catalog-page/catalog-page'),
+  },
+  {
     path: '**',
     redirectTo: '/home',
   },
