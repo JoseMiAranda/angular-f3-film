@@ -3,10 +3,14 @@
 >
   <button
     class="absolute top-3 right-3 z-10 p-2 bg-white/90 backdrop-blur-sm rounded-full shadow-sm hover:scale-110 transition-transform focus:outline-none group-hover:opacity-100"
-    title="Añadir a favoritos"
+    [title]="catalog().favorite ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+    (click)="toogleFavourite.emit(catalog().id)"
   >
-    <span class="text-2xl leading-none block transition-colors duration-300 text-gray-300">
-      🤍
+    <span
+      class="text-2xl leading-none block transition-colors duration-300 text-gray-300"
+      [class.text-red-500]="catalog().favorite"
+    >
+      {{ catalog().favorite ? '❤️' : '🤍' }}
     </span>
   </button>
   <div class="h-64 overflow-hidden relative">
@@ -18,16 +22,18 @@
   </div>
   <div class="p-5 flex flex-col flex-1">
     <div class="flex justify-between items-start mb-2 gap-2">
-      <h3 class="text-lg font-bold text-gray-800 leading-tight">{{catalog().title}}</h3>
+      <h3 class="text-lg font-bold text-gray-800 leading-tight">{{ catalog().title }}</h3>
       <span
         class="shrink-0 bg-blue-50 text-blue-700 text-xs font-bold px-2 py-1 rounded-md border border-blue-100"
       >
-        {{catalog().year}}
+        {{ catalog().year }}
       </span>
     </div>
-    <p class="text-sm text-gray-500 font-medium mb-3 flex items-center">🎬 {{catalog().director}}</p>
+    <p class="text-sm text-gray-500 font-medium mb-3 flex items-center">
+      🎬 {{ catalog().director }}
+    </p>
     <p class="text-gray-600 text-sm leading-relaxed line-clamp-3">
-      {{catalog().synopsis}}
+      {{ catalog().synopsis }}
     </p>
   </div>
 </div>

@@ -68,4 +68,14 @@ export class CatalogApi {
   ]);
 
   catalogs = this._catalogs.asReadonly();
+
+  toogleFavourite(id: number) {
+    const idx = this._catalogs().findIndex(catalog => catalog.id === id);
+    if(idx === -1) return;
+    this._catalogs.update(prevCatalogs => {
+      const copy = [...prevCatalogs];
+      copy[idx].favorite = !copy[idx].favorite;
+      return copy;
+    });
+  }
 }

@@ -13,4 +13,8 @@ export default class CatalogPage {
 
   catalogs = this.catalogApi.catalogs;
 
+  toogleFavoutite(id: number) {
+    this.catalogApi.toogleFavourite(id);
+  }
+
 }

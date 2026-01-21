@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Catalog } from '../../interfaces/catalog-model';
 
 @Component({
@@ -8,4 +8,5 @@ import { Catalog } from '../../interfaces/catalog-model';
 })
 export class MovieCard {
   catalog = input.required<Catalog>();
+  toogleFavourite = output<number>();
 }
