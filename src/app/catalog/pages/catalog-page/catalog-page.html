@@ -6,12 +6,14 @@
         type="text"
         placeholder="Buscar película..."
         class="w-full p-4 pl-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition"
+        (keydown)="query.set(text.value)"
+        #text
       /><span class="absolute left-4 top-4 text-gray-400">🔍</span>
     </div>
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    @for(catalog of catalogs(); track catalog.id) {
-      <movie-card [catalog]="catalog" (toogleFavourite)="toogleFavoutite($event)"/>
+    @for (catalog of filteredCatalogs(); track catalog.id) {
+      <movie-card [catalog]="catalog" (toogleFavourite)="toogleFavoutite($event)" />
     }
   </div>
 </div>

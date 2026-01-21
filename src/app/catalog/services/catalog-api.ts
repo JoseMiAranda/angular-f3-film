@@ -78,4 +78,12 @@ export class CatalogApi {
       return copy;
     });
   }
+
+  filterByQuery(query: string) {
+    const formattedQuery = query.toLocaleLowerCase().trim();
+    return this._catalogs().filter(catalog => {
+      const formattedTitle = catalog.title.toLocaleLowerCase().trim();
+      return formattedTitle.includes(formattedQuery);
+    });
+  }
 }

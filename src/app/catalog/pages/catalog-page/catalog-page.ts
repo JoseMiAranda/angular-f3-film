@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CatalogApi } from '../../services/catalog-api';
 import { MovieCard } from "../../components/movie-card/movie-card";
 
@@ -10,8 +10,11 @@ import { MovieCard } from "../../components/movie-card/movie-card";
 export default class CatalogPage {
 
   catalogApi = inject(CatalogApi);
+  query = signal<string>('');
 
-  catalogs = this.catalogApi.catalogs;
+  filteredCatalogs = computed(() => {
+    return this.catalogApi.filterByQuery(this.query());
+  });
 
   toogleFavoutite(id: number) {
     this.catalogApi.toogleFavourite(id);
