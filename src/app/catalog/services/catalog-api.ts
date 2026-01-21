@@ -5,7 +5,7 @@ import { Catalog } from '../interfaces/catalog-model';
   providedIn: 'root',
 })
 export class CatalogApi {
-  _catalog = signal<Catalog[]>([
+  _catalogs = signal<Catalog[]>([
     {
       id: 1,
       title: 'Inception',
@@ -67,5 +67,5 @@ export class CatalogApi {
     },
   ]);
 
-  catalog = this._catalog.asReadonly();
+  catalogs = this._catalogs.asReadonly();
 }
