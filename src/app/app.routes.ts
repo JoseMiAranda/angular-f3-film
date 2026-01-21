@@ -2,11 +2,11 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: '/home',
+    path: 'home',
     loadComponent: () => import('./home/pages/home-page/home-page'),
   },
   {
-    path: '/catalog',
+    path: 'catalog',
     loadComponent: () => import('./catalog/pages/catalog-page/catalog-page'),
   },
   {
