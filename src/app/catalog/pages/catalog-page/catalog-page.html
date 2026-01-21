@@ -12,8 +12,12 @@
     </div>
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    @for (catalog of filteredCatalogs(); track catalog.id) {
-      <movie-card [catalog]="catalog" (toogleFavourite)="toogleFavoutite($event)" />
+    @if(filteredCatalogs().length === 0) {
+      <div class="col-span-full text-center py-10"><p class="text-gray-500 text-xl">No se encontraron películas con ese nombre 😢</p></div>
+    } @else {
+      @for (catalog of filteredCatalogs(); track catalog.id) {
+        <movie-card [catalog]="catalog" (toogleFavourite)="toogleFavoutite($event)" />
+      }
     }
   </div>
 </div>
