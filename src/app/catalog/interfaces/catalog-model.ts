@@ -5,5 +5,5 @@ export interface Catalog {
   director: string;
   image: string;
   synopsis: string;
-  favourite: boolean;
+  favorite: boolean;
 }
